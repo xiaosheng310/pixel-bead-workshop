@@ -34,6 +34,7 @@ function populateLibrary() {
   const matches=postcards.filter(p=>(category==='全部'||p.category===category) &&
     [p.title,p.category,p.description].join(' ').toLowerCase().includes(query));
   $('libraryCards').replaceChildren(...matches.map(p=>card(p,p.category+' · '+p.numColors+' 色 · '+p.count+' 颗　'+p.description,[
+    button('用作参考图',()=>useMaterialReference(p)),
     button('使用底稿',()=>openWork(p,'载入素材'))
   ])));
   if(!matches.length) $('libraryCards').textContent='没有符合条件的素材，请更换关键词或分类。';
